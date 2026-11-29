@@ -204,7 +204,7 @@ verilogd export --store ./my-store --out export.jsonl</code></pre>
             <li>The device may be <strong>partially or fully compromised after</strong> evidence has been written</li>
             <li>An adversary may attempt to <strong>modify, insert, delete, or truncate</strong> log entries</li>
             <li>The signing key resides on-device and may be <strong>extracted after compromise</strong> (forward security is a future research track)</li>
-            <li>External anchoring (checkpoints sent to a remote system) provides <strong>tamper-evidence even against total device takeover</strong></li>
+            <li>External anchoring (checkpoints sent to a remote system) is intended to extend tamper-evidence to a full device takeover; no anchoring backend exists yet, so this protection is not available today</li>
           </ul>
 
           <h3 id="key-management">Key Management</h3>

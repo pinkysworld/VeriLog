@@ -9,10 +9,12 @@ It is designed to be:
 - **Tamper-evident** (hash-chained entries + Merkle-root commitments)
 - **Auditable** (membership proofs for any entry; deterministic verification)
 - **Privacy-aware** (optional event-level differential privacy for numeric telemetry)
-- **Ready for enterprise extensions** (feature-gated hooks + license verification, without open-sourcing proprietary enterprise modules)
+- **Prepared for optional extensions** (feature-gated hooks + license verification); no enterprise modules exist yet
 
 > This repository intentionally contains **only the open-source “base” edition**.  
-> The **enterprise implementations** are designed to live in a **private crate** or a separately distributed module, unlocked via a signed license.
+> Enterprise modules are **planned, not written**: the design is that they would live in a private crate, unlocked via a signed license.
+>
+> **Status: prototype.** Not intended for production deployment yet (see `docs/00_project_status.md`).
 
 ## What’s in the base edition
 
@@ -38,7 +40,7 @@ It is designed to be:
   - verification on demand
   - research track visibility for demo sessions
 
-## Enterprise-ready monetization (implemented here)
+## License verification (implemented here)
 
 This repo includes a complete **offline license verification** system:
 
@@ -46,7 +48,7 @@ This repo includes a complete **offline license verification** system:
 - VeriLog embeds the **vendor public key**.
 - Licenses can grant entitlements (feature flags) and optional device binding.
 
-The **enterprise code itself is not included**. Instead, the base edition provides:
+No enterprise modules exist yet. The base edition provides the hooks they would use:
 - A stable **enterprise API crate** (`verilog-enterprise-api`)
 - Compile-time hooks (`--features enterprise`) that you can satisfy with a **private crate**
 - Runtime checks (`verilog-license`) that gate access to enterprise-only capabilities
